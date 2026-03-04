@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth.guard';
+import { authGuard, userPlusGuard } from './core/auth.guard';
 import { Home } from './pages/home/home';
 import { Profile } from './pages/profile/profile';
 import { ListaSpesa } from './pages/lista-spesa/lista-spesa';
@@ -8,5 +8,7 @@ import { ListaSpesa } from './pages/lista-spesa/lista-spesa';
 { path: '', component: Home },
 { path: 'profile', component: Profile, canActivate: [authGuard] },
 { path: 'spesa', component: ListaSpesa, canActivate: [authGuard] },
+//abbiamo aggiunto questa
+{ path: 'plus', component: Plus, canActivate: [userPlusGuard] },
 { path: '**', redirectTo: '' },
 ];
